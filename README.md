@@ -4,7 +4,7 @@
 Predicts the chance that a U.S. domestic flight arrives 15+ minutes late, using only its schedule:
 airline, origin, destination, day of the week, departure hour and distance.
 
-- **Live app (Streamlit):https://econ3916-flight-delays-3pqdoh4bwxfvujnzugvits.streamlit.app
+- **Live app (Streamlit): https://econ3916-flight-delays-3pqdoh4bwxfvujnzugvits.streamlit.app
 - **Video walkthrough:
 
 ECON 3916, Applied Machine Learning for Economists, Northeastern University, Fall 2026.
