@@ -1,5 +1,4 @@
 # econ3916-flight-delays
-# Will My Flight Be Delayed?
 
 Predicts the chance that a U.S. domestic flight arrives 15+ minutes late, using only its schedule:
 airline, origin, destination, day of the week, departure hour and distance.
