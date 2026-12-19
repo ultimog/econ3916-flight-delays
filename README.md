@@ -46,6 +46,16 @@ schedule only, not weather or real-time conditions, and it says nothing about ca
 The train/test split is random, not by date, so flights from the same day appear in both sets
 and the test AUC may be somewhat optimistic for future days.
 
+## Method details
+- Random seed 42 for the 50,000-flight sample, the train/test split, the cross-validation folds, the random forest and the bootstrap.
+- The 50 busiest airports are counted by origin in the full January file, before any rows are dropped, and applied to both origin and destination.
+- Departure hour is the scheduled departure time (CRSDepTime) divided by 100, rounded down.
+- Rows with a missing target or feature are dropped, which leaves the 47,556 flights.
+- Both models use the same inputs: categories turned into 0/1 columns, with the first category of each dropped.
+- Random forest: 300 trees, at least 5 flights per leaf.
+- The 95% intervals come from 2,000 bootstrap resamples of the 9,512 test flights (percentile method).
+- The 21% delay rate is the share of late flights among the 47,556 landed flights in the sample.
+
 ## Files
 - `Econ_3916_Final_Project.ipynb`: the notebook that builds every number above
 - `app.py`: the Streamlit app
