@@ -34,19 +34,40 @@ busiest airports are kept, and all others are grouped as "Other".
   congestion on the day) are not in the schedule.
 - Departure hour matters most (permutation importance 0.0497): delays build up during the
   day. Then come Southwest (0.0171) and Chicago O'Hare as origin (0.0139) or destination (0.0101).
-- Calibration: predicted probabilities match actual delay rates up to about 40%; above
-  that the model overstates the risk.
+- Calibration: predicted probabilities match actual delay rates up to about 40% (under 20%:
+  14.2% predicted, 13.3% actual; 20-40%: 26.8% predicted, 27.5% actual). Above 40% they are
+  rougher (40-60%: 44.0% predicted, 51.2% actual), so a high number means "high risk", not an
+  exact percentage.
+- At a 30% cutoff the model flags 15% of test flights (1,469 of 9,512). Of those, 38.6% were
+  really late (21% of all flights are late), and it catches 28.3% of the late flights.
 
 ## Limitations
 Trained on one winter month, so it may not hold in summer or holiday seasons. It uses the
 schedule only, not weather or real-time conditions, and it says nothing about cancelled flights.
+The train/test split is random, not by date, so flights from the same day appear in both sets
+and the test AUC may be somewhat optimistic for future days.
 
 ## Files
+- `Econ_3916_Final_Project.ipynb`: the notebook that builds every number above
 - `app.py`: the Streamlit app
 - `model.pkl`: the trained random forest
 - `app_numbers.json`: the model's column names and the numbers shown in the app
 - `requirements.txt`: packages for Streamlit Cloud
 
-## Run locally
+## Reproduce the results
+1. Download the January 2026 file from the Bureau of Transportation Statistics
+   (https://www.transtats.bts.gov/Tables.asp?QO_VQ=EFD, Reporting Carrier On-Time Performance,
+   year 2026, month January, "Prezipped File").
+2. Save the zip in a `data/` folder, named
+   `On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_1.zip`.
+3. Open `Econ_3916_Final_Project.ipynb` in Google Colab, upload the zip into `data/`, and choose
+   Runtime > Run all. The test AUC for the random forest should be 0.669 (0.6686).
+
+The notebook was run on Python 3.13 with pandas 2.2.3 and scikit-learn 1.6.1. The saved model
+(`model.pkl`) was fitted with scikit-learn 1.6.1, so keep that version when loading it.
+
+## Run the app locally
+```
 pip install -r requirements.txt
 streamlit run app.py
+```
